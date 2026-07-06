@@ -1,8 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
+import os
 
-DATABASE_URL= "postgresql://postgres:Dhriti_2804@localhost/cloud_db"
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASE_URL= os.getenv("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL)
 
